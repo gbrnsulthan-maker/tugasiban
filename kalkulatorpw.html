@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator</title>
+    <link rel="stylesheet" href="kalkulatorpw.css">
+</head>
+<body>
+     <div class="kalkulator">
+    <input type="text" id="layar" disabled>
+    <div class="baris">
+      <button class="tombol" onclick="tekan('7')">7</button>
+      <button class="tombol" onclick="tekan('8')">8</button>
+      <button class="tombol" onclick="tekan('9')">9</button>
+      <button class="tombol" onclick="tekan('/')">/</button>
+    </div>
+    <div class="baris">
+      <button class="tombol" onclick="tekan('4')">4</button>
+      <button class="tombol" onclick="tekan('5')">5</button>
+      <button class="tombol" onclick="tekan('6')">6</button>
+      <button class="tombol" onclick="tekan('*')">*</button>
+    </div>
+    <div class="baris">
+      <button class="tombol" onclick="tekan('1')">1</button>
+      <button class="tombol" onclick="tekan('2')">2</button>
+      <button class="tombol" onclick="tekan('3')">3</button>
+      <button class="tombol" onclick="tekan('-')">-</button>
+    </div>
+    <div class="baris">
+      <button class="tombol" onclick="tekan('0')">0</button>
+      <button class="tombol" onclick="tekan('.')">.</button>
+      <button class="tombol" onclick="hitung()">=</button>
+      <button class="tombol" onclick="tekan('+')">+</button>
+    </div>
+    <div class="baris">
+      <button class="tombol" style="width: 270px" onclick="hapus()">C</button>
+    </div>
+  </div>
+
+  <script>
+    let layar = document.getElementById('layar');
+    function tekan(nilai) 
+    {
+      layar.value += nilai;
+    }
+    function hitung() 
+    {
+      try {
+        layar.value = eval(layar.value);
+      } 
+      catch {
+        layar.value = 'Error';
+      }
+    }
+    function hapus() 
+    {
+      layar.value = '';
+    }
+  </script>
+</body>
+</html>
